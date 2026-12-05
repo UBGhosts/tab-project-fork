@@ -115,7 +115,16 @@
                 @drop="onBottomDrop(item.id, $event)"
                 @dragend="onBottomDragEnd"
               >
-                <span class="bottom-drag-handle" aria-hidden="true">⋮⋮</span>
+                <span class="bottom-drag-handle" aria-hidden="true">
+                  <svg viewBox="0 0 10 14" width="10" height="14" fill="currentColor">
+                    <circle cx="2.5" cy="2.5" r="1.15" />
+                    <circle cx="7.5" cy="2.5" r="1.15" />
+                    <circle cx="2.5" cy="7" r="1.15" />
+                    <circle cx="7.5" cy="7" r="1.15" />
+                    <circle cx="2.5" cy="11.5" r="1.15" />
+                    <circle cx="7.5" cy="11.5" r="1.15" />
+                  </svg>
+                </span>
                 <span class="toggle-copy"><b>{{ item.label }}</b></span>
                 <input v-model="form[item.key]" type="checkbox" @change="saveImmediate(item.key)" />
                 <i class="switch"></i>

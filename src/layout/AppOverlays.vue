@@ -126,7 +126,7 @@ const PluginMarketDialog = defineResilientAsyncComponent(async () => {
 
     <!-- 原版经典主页时钟设置菜单 -->
     <div id="vue-clock-settings-root">
-      <ClockSettingsMenuLegacy v-if="mountClockSettings" />
+      <ClockSettingsMenuLegacy v-if="mountClockSettings && !homePrefsState.experimentalHome" />
     </div>
 
     <!-- Bilibili 沉浸剧场与评论区弹窗 -->

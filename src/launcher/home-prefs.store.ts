@@ -2,6 +2,8 @@ import { watch, type WatchStopHandle } from "vue";
 import { homePrefsState, normalizeHomeBottomOrder } from "./home-prefs-state";
 export { homePrefsState, normalizeHomeBottomOrder, type HomeBottomModuleId } from "./home-prefs-state";
 import { bookmarkPanelController } from "../bookmarks/panel-store";
+import { clockSettingsController } from "../clock/settings-store";
+import { weatherController } from "../weather/store";
 
 type Key = keyof typeof homePrefsState;
 const keys = Object.keys(homePrefsState) as Key[];
@@ -9,6 +11,7 @@ let started = false;
 let generation = 0;
 let listener: ((changes: Record<string, { newValue: unknown }>, area: string) => void) | undefined;
 let stopWatch: WatchStopHandle | undefined;
+let stopExperimentalWatch: WatchStopHandle | undefined;
 
 function applyPrefs(values: Record<string, unknown>): void {
   for (const key of keys) {
@@ -37,6 +40,13 @@ export const homePrefsRuntime = {
     started = true;
     const currentGeneration = ++generation;
     stopWatch = watch(() => keys.map((key) => homePrefsState[key]), syncView, { immediate: true, flush: "sync" });
+    stopExperimentalWatch = watch(
+      () => homePrefsState.experimentalHome,
+      () => {
+        clockSettingsController.close();
+        weatherController.closeForecastModal();
+      },
+    );
     const chrome = (globalThis as any).chrome;
     listener = (changes, area) => {
       if (area !== "local") return;
@@ -56,6 +66,8 @@ export const homePrefsRuntime = {
     generation++;
     stopWatch?.();
     stopWatch = undefined;
+    stopExperimentalWatch?.();
+    stopExperimentalWatch = undefined;
     if (listener) (globalThis as any).chrome?.storage?.onChanged?.removeListener(listener);
     listener = undefined;
   }

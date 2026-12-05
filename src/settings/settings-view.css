@@ -360,11 +360,13 @@
 
 .settings-view-root .bottom-drag-handle {
   flex: none;
-  font-size: 13px;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 16px;
   color: var(--muted);
   opacity: 0.72;
-  letter-spacing: -1px;
   user-select: none;
 }
 
